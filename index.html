@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Rassas Stock</title>
+<meta name="claude:search" content="Outil de gestion de stock d'atelier composites. Une vue d'ensemble graphique (valeur par catégorie, entrées par mois, coût par projet, alertes), un catalogue d'articles en cartes filtrable par catégorie, zone, fournisseur et projet, avec l'historique de chaque article, et des boutons rapides d'entrée et de sortie. Il donne accès au journal, à l'inventaire par zone et aux fiches d'entrées et de projets. Fond blanc, cartes arrondies, accent corail, à la manière d'un site de réservation moderne.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="hdr">
+  <div class="hdr-in">
+    <a class="brand" href="#accueil"><span class="logo" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M6 11l10-5 10 5v10l-10 5-10-5z" fill="currentColor" stroke="none"/><path d="M6 11l10 5 10-5M16 16v10" stroke="#fff" stroke-width="2" fill="none"/></svg></span><span>Rassas Stock</span></a>
+    <nav class="tabs" id="tabs" aria-label="Sections">
+      <a href="#accueil" data-v="accueil">Vue d’ensemble</a>
+      <a href="#stock" data-v="stock">Stock</a>
+    </nav>
+    <div class="hdr-r">
+      <button class="btn out-btn" type="button" data-quick="in"><svg viewBox="0 0 24 24"><path d="M12 4v12m0 0l-5-5m5 5l5-5M5 20h14"/></svg>Entrée</button>
+      <button class="btn dark" type="button" data-quick="out"><svg viewBox="0 0 24 24"><path d="M12 20V8m0 0l-5 5m5-5l5 5M5 4h14"/></svg>Sortie</button>
+      <a class="round" href="#reglages" aria-label="Réglages"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span class="av" id="avatar">R</span><i class="rs-dot" id="rsDot" hidden></i></a>
+    </div>
+  </div>
+</header>
+<main class="main" id="main" tabindex="-1"><p class="loading">Chargement de Rassas Stock…</p></main>
+<nav class="tabbar" aria-label="Navigation">
+  <a href="#accueil" data-v="accueil"><svg viewBox="0 0 24 24"><path d="M4 13h4v7H4zM10 8h4v12h-4zM16 4h4v16h-4z"/></svg><span>Vue d’ensemble</span></a>
+  <a href="#stock" data-v="stock"><svg viewBox="0 0 24 24"><path d="M3 7l9-4 9 4-9 4-9-4zm0 5l9 4 9-4M3 17l9 4 9-4"/></svg><span>Stock</span></a>
+  <button type="button" data-quick="in"><svg viewBox="0 0 24 24"><path d="M12 4v12m0 0l-5-5m5 5l5-5M5 20h14"/></svg><span>Entrée</span></button>
+  <button type="button" data-quick="out" class="tb-out"><svg viewBox="0 0 24 24"><path d="M12 20V8m0 0l-5 5m5-5l5 5M5 4h14"/></svg><span>Sortie</span></button>
+</nav>
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" hidden aria-label="Fiche article"></aside>
+<div class="modal-wrap" id="modalWrap" hidden><div class="modal" id="modal" role="dialog" aria-modal="true"></div></div>
+<div class="tip" id="tip" hidden></div>
+<div class="toast" id="toast" hidden></div>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
